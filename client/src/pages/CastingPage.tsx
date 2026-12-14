@@ -86,6 +86,19 @@ export default function CastingPage({ slug }: { slug: string }) {
             <section key={section.h}>
               <h2>{section.h}</h2>
               {section.paras?.map((para) => <p key={para}>{para}</p>)}
+              {section.links?.map((l) => (
+                <p key={l.href + l.label}>
+                  {l.before}
+                  {l.href.startsWith("/") ? (
+                    <Link href={l.href}>{l.label}</Link>
+                  ) : (
+                    <a href={l.href} target="_blank" rel="noopener">
+                      {l.label}
+                    </a>
+                  )}
+                  {l.after}
+                </p>
+              ))}
               {section.list && (
                 <ul>
                   {section.list.map((item) => (

@@ -27,7 +27,15 @@ export type CastingPage = {
   imageAlt: string;
   /** Grades / specs shown as chips and in the at-a-glance table. */
   grades: string[];
-  sections: { h: string; paras?: string[]; list?: string[] }[];
+  sections: {
+    h: string;
+    paras?: string[];
+    list?: string[];
+    /** In-body link paragraphs: text before, the link, text after. External hrefs open as plain links. */
+    links?: { before?: string; label: string; href: string; after?: string }[];
+  }[];
+  /** Optional license/credential, emitted as hasCredential on the organization schema. */
+  credential?: { name: string; issuer: string; issuerUrl: string; url: string };
   faqs: { q: string; a: string }[];
   related: string[];
 };
@@ -37,12 +45,12 @@ export const CASTING_PAGES: CastingPage[] = [
     slug: "meehanite-castings",
     name: "MEEHANITE® Castings",
     eyebrow: "MEEHANITE® Licensee",
-    h1: "MEEHANITE® Iron Castings",
+    h1: "MEEHANITE® Castings: Licensed Meehanite Foundry in St. Louis, MO",
     answer:
       "St. Louis Precision Cast Products is a licensed MEEHANITE® foundry in St. Louis, Missouri, certified to produce MEEHANITE® controlled iron castings. We pour MEEHANITE® gray, ductile and wear resistant irons in no-bake sand molds, in runs from 1 to 500 pieces and castings up to 2,000 lbs.",
-    metaTitle: "MEEHANITE® Iron Castings | Licensed Foundry in St. Louis, MO",
+    metaTitle: "MEEHANITE® Castings | Licensed Meehanite Foundry in St. Louis, MO",
     metaDescription:
-      "Licensed MEEHANITE® foundry pouring MEEHANITE® gray, ductile and wear resistant iron castings. Runs of 1 to 500 pieces, up to 2,000 lbs. Request a quote.",
+      "Licensed Meehanite foundry in St. Louis, MO. MEEHANITE® gray, ductile and wear resistant iron castings, 1 to 500 pieces, up to 2,000 lbs. Request a quote.",
     image: "/images/meehanite-irons.png",
     imageAlt: "MEEHANITE® iron castings",
     grades: ["MEEHANITE® Gray Iron", "MEEHANITE® Ductile Iron", "MEEHANITE® Wear Resistant"],
@@ -52,6 +60,20 @@ export const CASTING_PAGES: CastingPage[] = [
         paras: [
           "MEEHANITE® is a licensed system of metallurgical process control for cast iron. A casting called out as MEEHANITE® has to come from a licensed foundry working to that system, which controls the graphite structure so the mechanical properties are consistent from casting to casting and run to run.",
           "If your drawing calls for MEEHANITE® iron, you need a licensee. We are one, and we can quote the part as drawn.",
+        ],
+      },
+      {
+        h: "Our MEEHANITE® license",
+        paras: [
+          "Only foundries licensed by the Meehanite® Metal Corporation may use the MEEHANITE® process and name. St. Louis Precision Cast Products holds that license and is listed under Missouri on the Meehanite® Metal Corporation's published list of licensed foundries.",
+        ],
+        links: [
+          {
+            before: "Check it yourself on the ",
+            label: "Meehanite® Metal Corporation licensee list",
+            href: "https://meehanitemetal.com/licensees/",
+            after: ".",
+          },
         ],
       },
       {
@@ -67,20 +89,56 @@ export const CASTING_PAGES: CastingPage[] = [
         paras: [
           "Every MEEHANITE® casting is poured in no-bake, air-set sand molds for surface finish and dimensional accuracy. We run MAGMA solidification simulation before the first pour, stress relieve and anneal in house, and ship castings ready for machining with full traceability and certification.",
         ],
+        links: [
+          { before: "Standard grades are poured too: see ", label: "gray iron castings (ASTM A48)", href: "/gray-iron-castings", after: "" },
+          { before: "and ", label: "ductile iron castings (ASTM A536)", href: "/ductile-iron-castings", after: "." },
+        ],
+      },
+      {
+        h: "A precision iron foundry in the Midwest",
+        paras: [
+          "Our foundry is at 10922 Gravois Industrial Court in St. Louis, Missouri, and has been pouring iron and steel castings for American industry since 1970. For buyers looking for a precision iron foundry in the Midwest, that means MEEHANITE® gray and ductile irons, ASTM A48 gray iron and ASTM A536 ductile iron, short runs from 1 to 500 pieces, castings up to 2,000 lbs, and MAGMA simulation before the first pour, all from one licensed shop.",
+        ],
       },
     ],
+    credential: {
+      name: "MEEHANITE® foundry license",
+      issuer: "Meehanite Metal Corporation",
+      issuerUrl: "https://meehanitemetal.com",
+      url: "https://meehanitemetal.com/licensees/",
+    },
     faqs: [
       {
-        q: "Is St. Louis Precision a licensed MEEHANITE® foundry?",
-        a: "Yes. St. Louis Precision Cast Products is a licensed MEEHANITE® foundry, certified to produce MEEHANITE® controlled iron castings.",
+        q: "Where can I get MEEHANITE® castings from a licensed foundry in small quantities?",
+        a: "St. Louis Precision Cast Products is a licensed MEEHANITE® foundry in St. Louis, Missouri. We pour MEEHANITE® gray, ductile and wear resistant iron castings in no-bake sand molds, from a single piece up to 500 pieces per run, weighing up to 2,000 lbs.",
       },
       {
-        q: "Can I order a small quantity of MEEHANITE® castings?",
-        a: "Yes. We specialize in short runs, from a single piece up to 500 pieces per run, including prototypes.",
+        q: "What does MEEHANITE® on a drawing mean?",
+        a: "MEEHANITE® is a licensed system of metallurgical process control for cast iron. A casting called out as MEEHANITE® has to come from a licensed foundry working to that system, which controls the graphite structure so mechanical properties stay consistent from casting to casting and run to run.",
       },
       {
-        q: "How big a MEEHANITE® casting can you pour?",
-        a: "We pour castings up to 2,000 lbs.",
+        q: "Which MEEHANITE® irons do you pour?",
+        a: "MEEHANITE® gray iron for housings, bases and machine components; MEEHANITE® ductile iron where the part needs more strength and toughness; and wear resistant MEEHANITE® grades for parts that see abrasion. Put the grade on your drawing or quote request.",
+      },
+      {
+        q: "What is the minimum order for MEEHANITE® castings?",
+        a: "One piece. We pour runs from 1 to 500 pieces, including prototypes, with castings up to 2,000 lbs.",
+      },
+      {
+        q: "How are your MEEHANITE® castings made and delivered?",
+        a: "Every MEEHANITE® casting is poured in no-bake, air-set sand molds. We run MAGMA solidification simulation before the first pour, stress relieve and anneal in house, and ship castings ready for machining with full traceability and certification.",
+      },
+      {
+        q: "What should I send for a MEEHANITE® casting quote?",
+        a: "A drawing or 3D model (PDF, DWG, DXF, STEP or IGES), or photos and measurements of the part; the material and grade, if known; quantity per run and per year; and whether you need it as-cast or ready for machining, plus any testing or certification. Or call 314-849-4080, Monday to Friday, 7:00 AM to 4:00 PM CST.",
+      },
+      {
+        q: "How can I verify that St. Louis Precision is a MEEHANITE® licensee?",
+        a: "The Meehanite® Metal Corporation publishes its list of licensed foundries at meehanitemetal.com/licensees. St. Louis Precision Cast Products is listed under Missouri.",
+      },
+      {
+        q: "Where is your MEEHANITE® foundry?",
+        a: "At 10922 Gravois Industrial Court, St. Louis, Missouri 63128. We have been pouring castings there for American industry since 1970.",
       },
     ],
     related: ["gray-iron-castings", "ductile-iron-castings", "short-run-castings"],
@@ -89,12 +147,12 @@ export const CASTING_PAGES: CastingPage[] = [
     slug: "gray-iron-castings",
     name: "Gray Iron Castings",
     eyebrow: "Gray Iron",
-    h1: "Gray Iron Castings",
+    h1: "Gray Iron Castings (ASTM A48 & MEEHANITE®) from a St. Louis Foundry",
     answer:
       "St. Louis Precision Cast Products pours gray iron castings (ASTM A48) and MEEHANITE® gray iron in no-bake sand molds at our St. Louis, Missouri foundry. We cast from 1 to 500 pieces per run, up to 2,000 lbs each, and ship them stress relieved and ready for machining.",
-    metaTitle: "Gray Iron Castings (ASTM A48) | Sand Casting Foundry, St. Louis",
+    metaTitle: "Gray Iron Castings (ASTM A48) | Gray Iron Foundry in St. Louis, MO",
     metaDescription:
-      "Gray iron castings to ASTM A48 and MEEHANITE® gray iron. Short runs of 1 to 500 pieces, up to 2,000 lbs, ready for machining. Request a quote.",
+      "Gray iron foundry in St. Louis, MO, pouring ASTM A48 and licensed MEEHANITE® gray iron castings since 1970. Runs of 1 to 500 pieces, up to 2,000 lbs. Request a quote.",
     image: "/images/valve-body-iron-housing.png",
     imageAlt: "Gray iron housing casting",
     grades: ["ASTM A48", "MEEHANITE® Gray Iron"],
@@ -120,6 +178,23 @@ export const CASTING_PAGES: CastingPage[] = [
         h: "How we make them",
         paras: [
           "No-bake, air-set sand molds for surface finish and dimensional accuracy, MAGMA simulation before the first pour, stress relieving and annealing in house, and dimensional inspection with full documentation.",
+          "We also build and store patterns in house, so a repeat order of the same gray iron casting does not start from scratch.",
+        ],
+      },
+      {
+        h: "MEEHANITE® gray iron",
+        paras: [
+          "When a print calls for MEEHANITE® gray iron rather than a plain ASTM A48 class, the casting has to come from a licensed MEEHANITE® foundry. We are one, so both specifications are poured in the same shop.",
+        ],
+        links: [
+          { before: "Read more about ", label: "MEEHANITE® castings and our license", href: "/meehanite-castings", after: "" },
+          { before: "or compare gray iron with ", label: "ductile iron castings", href: "/ductile-iron-castings", after: "." },
+        ],
+      },
+      {
+        h: "Gray iron foundry in St. Louis, Missouri",
+        paras: [
+          "St. Louis Precision Cast Products has poured gray iron in St. Louis since 1970, at 10922 Gravois Industrial Court, and ships castings to customers across American industry. Call 314-849-4080, Monday to Friday, 7:00 AM to 4:00 PM CST, or send a drawing for a quote.",
         ],
       },
     ],
@@ -135,6 +210,14 @@ export const CASTING_PAGES: CastingPage[] = [
       {
         q: "Gray iron or ductile iron: which do I need?",
         a: "Gray iron machines easily and damps vibration well, which suits housings and bases. Ductile iron is stronger and tougher, which suits parts that take impact or bending loads. If you are not sure, send the drawing and the application and we will advise.",
+      },
+      {
+        q: "How large a gray iron casting can you pour?",
+        a: "We pour castings up to 2,000 lbs.",
+      },
+      {
+        q: "Can you make a replacement gray iron part without a drawing?",
+        a: "Often, yes. Send photos and measurements of the part along with the quantity you need, and we will review it for a quote.",
       },
     ],
     related: ["ductile-iron-castings", "meehanite-castings", "short-run-castings"],
@@ -157,6 +240,10 @@ export const CASTING_PAGES: CastingPage[] = [
         h: "When ductile iron is the right choice",
         paras: [
           "In ductile iron the graphite forms round nodules instead of flakes. That gives it much higher tensile strength and the ability to stretch before it breaks, so it takes impact and bending loads that would crack gray iron. It can often replace fabrications and steel castings at a lower cost.",
+        ],
+        links: [
+          { before: "If the part does not need that toughness, ", label: "gray iron castings", href: "/gray-iron-castings", after: " machine more easily and cost less." },
+          { before: "If the drawing calls for MEEHANITE® ductile iron, we pour it as a ", label: "licensed MEEHANITE® foundry", href: "/meehanite-castings", after: "." },
         ],
       },
       {

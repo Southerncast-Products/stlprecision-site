@@ -32,8 +32,19 @@ export default function Home() {
             </h1>
             <p className="sp-hero-lead">
               {COMPANY.name} has been serving American industry since {COMPANY.since}. We
-              specialize in gray iron castings, ductile iron castings, and steel castings, as well
-              as short runs and prototypes with quick turnaround.
+              specialize in{" "}
+              <Link href="/gray-iron-castings" style={{ color: "inherit", textDecoration: "underline" }}>
+                gray iron castings
+              </Link>
+              ,{" "}
+              <Link href="/ductile-iron-castings" style={{ color: "inherit", textDecoration: "underline" }}>
+                ductile iron castings
+              </Link>
+              , and steel castings, as well as short runs and prototypes with quick turnaround. As a{" "}
+              <Link href="/meehanite-castings" style={{ color: "inherit", textDecoration: "underline" }}>
+                licensed MEEHANITE® foundry
+              </Link>
+              , we also pour MEEHANITE® irons.
             </p>
             <div className="sp-hero-actions">
               <Link href="/contact" className="sp-btn sp-btn-red">
