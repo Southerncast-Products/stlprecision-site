@@ -168,6 +168,28 @@ for (const meta of targets) {
         areaServed: { "@type": "Country", name: "United States" },
         provider: { "@id": SITE_ORIGIN + "/#organization" },
       }),
+      ...(casting.credential
+        ? [
+            ldjson({
+              "@context": "https://schema.org",
+              "@type": "LocalBusiness",
+              "@id": SITE_ORIGIN + "/#organization",
+              name: COMPANY_NAME,
+              url: SITE_ORIGIN,
+              hasCredential: {
+                "@type": "EducationalOccupationalCredential",
+                credentialCategory: "license",
+                name: casting.credential.name,
+                url: casting.credential.url,
+                recognizedBy: {
+                  "@type": "Organization",
+                  name: casting.credential.issuer,
+                  url: casting.credential.issuerUrl,
+                },
+              },
+            }),
+          ]
+        : []),
       ldjson({
         "@context": "https://schema.org",
         "@type": "FAQPage",
